@@ -13,6 +13,7 @@ args = parser.parse_args()
 with duckdb.connect(config={"threads": 4, "memory_limit": "2GB"}) as db:
     db.execute("SET TimeZone='UTC'")
     db.execute("SET enable_progress_bar=false")
+    db.execute("CREATE TEMP MACRO datediff(end_day, start_day) AS date_diff('day', start_day, end_day)")
     for table in ("web_events", "session_acquisition", "campaigns"):
         db.read_parquet(str(args.data / f"{table}.parquet")).create_view(table)
     cells = (HERE / "login_rate.sql").read_text(encoding="utf-8").split("-- COMMAND ----------")
