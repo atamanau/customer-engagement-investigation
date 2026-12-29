@@ -20,4 +20,7 @@ with duckdb.connect(config={"threads": 4, "memory_limit": "2GB"}) as db:
     db.execute("CREATE TEMP TABLE local_visits AS SELECT * FROM visits")
     db.execute("CREATE OR REPLACE TEMP VIEW visits AS FROM local_visits")
     for cell in cells[1:]:
-        print(db.execute(cell).fetchdf().to_string(index=False), end="\n\n")
+        result = db.execute(cell)
+        frame = result.fetchdf()
+        if not frame.empty:
+            print(frame.to_string(index=False), end="\n\n")
