@@ -14,7 +14,7 @@ The login rate fell by 4.95 percentage points. It includes visits where customer
 
 Telora encourages customers to manage their subscriptions online instead of calling support. Before recommending changes to the campaigns, I want to establish how much of the decline comes from changes in where visitors came from and how much comes from changes in their behaviour once on the site.
 
-The [investigation brief](docs/brief.md) sets out the decision and the limits of the data. The figures above are the starting point for the investigation, not its findings.
+The [investigation brief](docs/brief.md) sets out the question from Marketing. The [campaign analysis](analysis/campaigns.md) checks individual campaigns and how much they contributed to the website login rate.
 
 ## Data and reproduction
 
