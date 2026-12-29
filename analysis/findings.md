@@ -1,6 +1,6 @@
 # Why was the login rate higher in Q1?
 
-There were 23,309 fewer logged-in sessions in Q2. Almost all of the difference came from browsers that hadn't logged in during the preceding quarter. The number of logged-in sessions from browsers active in both quarters actually increased by 234.
+There were 23,309 fewer logged-in sessions in Q2. Sessions from browsers that hadn't logged in the preceding quarter fell by 23,543. An increase of 234 sessions from browsers logged in during both quarters partly offset that drop.
 
 ## Fewer browsers, or fewer visits per browser?
 
@@ -42,11 +42,18 @@ I went back to **all sessions** for this calculation. Each session belongs to on
 
 For each group I multiplied its share of Q2 traffic by its Q1 login rate. The sum was **17.67%**, compared with 22.12% in Q1. Orion X had zero weight in Q2, so there was no need to assume a Q2 login rate for it.
 
+![The Q1 rate of 22.12% falls to 17.67% with the Q2 mix of visits. The observed Q2 rate was 17.17%.](login-rate-waterfall.png)
+
 The remaining 0.50 percentage point drop comes from changes in rates within these groups. The largest group contributed a decrease of 0.59 points, partly offset by higher rates for bills and plans. The split depends on the groups and the choice of Q1 as the reference. The remaining visits include several different journeys, so the 0.50 points can't be attributed to sign-in friction.
 
-## Did returning visitors have to sign in more often?
+## Were returning visitors already logged in?
 
-I checked the first visit on each return day, grouped by the time since the browser's last logged-in day. The strict measure requires an explicit logged-in status on arrival. The second measure also accepts an impression or interaction on the same account page immediately after a page view with unknown status.
+I checked the first visit on each return day, grouped by the time since the browser's last logged-in day. The strict measure requires an explicit logged-in status on arrival. The chart also counts an impression or interaction on the same account page immediately after a page view with unknown status.
+
+![In Q2, more visitors were already logged in after a gap of up to a week, but fewer were logged in after a gap of 15 to 28 days.](return-visits.png)
+
+<details>
+<summary>Compare the two ways of measuring login status on arrival</summary>
 
 | Days since last logged-in day | Q1 strict | Q2 strict | Q1 with additional evidence | Q2 with additional evidence |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,6 +62,8 @@ I checked the first visit on each return day, grouped by the time since the brow
 | 15-28 | 37.65% | 34.90% | 38.86% | 35.93% |
 | 29-42 | 6.74% | 5.90% | 6.89% | 6.09% |
 | 43 or more | 0.03% | 0.02% | 0.04% | 0.02% |
+
+</details>
 
 The pattern isn't consistent across intervals. Visitors returning within a week were more often logged in on arrival in Q2. For those returning after 15 to 28 days, the opposite was true. Even with the additional evidence, arrival status was unresolved on 18.37% of Q2 return days in that interval. I'd check the authentication settings before drawing conclusions about session expiry.
 

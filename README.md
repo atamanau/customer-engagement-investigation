@@ -1,6 +1,16 @@
 # Investigating a Decline in Website Login Rate
 
-At Telora, a fictional European telecommunications provider, the share of website sessions in which a visitor was logged in fell from **22.12% in Q1 2025 to 17.17% in Q2**. The team promoting online self-service wanted to know whether any of its paid campaigns were underperforming.
+Telora's website login rate fell from **22.12% in Q1 2025 to 17.17% in Q2**. Marketing wanted to know which paid campaigns promoting the online account had underperformed.
+
+**I'd check Spanish paid search, but I wouldn't cut the programme budget based on the website rate.** Even if that campaign had maintained its Q1 login rate, the website rate would have been only 0.02 percentage points higher in Q2.
+
+The bigger difference was where visits came from. A device promotion and visits starting on the plan and bills pages accounted for a much larger share of Q1 traffic. Applying each group's Q1 login rate to its Q2 share of visits accounts for **4.45 of the 4.95 percentage point drop**.
+
+![Website login rate fell from 22.12% to 17.17%. The change in traffic mix accounts for 4.45 percentage points and changes within groups for 0.50.](analysis/login-rate-waterfall.png)
+
+## Was Q2 unusually low?
+
+Telora is a fictional European telecommunications provider. The login rate is the share of website sessions in which the visitor was logged in at any point. It includes customers who arrived already signed in.
 
 | Website metric | Q1 2025 | Q2 2025 |
 | --- | ---: | ---: |
@@ -8,19 +18,15 @@ At Telora, a fictional European telecommunications provider, the share of websit
 | Logged-in sessions | 80,625 | 57,316 |
 | Login rate | 22.12% | 17.17% |
 
-**I wouldn't cut the self-service campaign budget based on this drop.** The campaigns most likely to belong to the programme brought in more logged-in visits in Q2. The largest individual decline, in Spanish paid search, amounted to about 0.02 percentage points of the site rate at Q2 traffic levels.
+Q2 was above every quarter of 2024. What needed explaining was why Q1 was so high.
 
 ![Quarterly login rate peaks in Q1 2025. The largest falls in first logged-in visits are on the device offer, plan and bills pages.](analysis/summary.png)
 
-## What changed?
+## What I'd change
 
-Q2 was above every quarter of 2024. What needed explaining was why Q1 was so high.
+I'd keep the overall rate on the dashboard, but show logged-in visits from the self-service campaigns separately. Those visits increased in Q2, even when I excluded campaigns whose names were ambiguous. Without spend data, I can't say whether the campaigns became more cost-effective.
 
-The [original request](docs/brief.md) focused on paid campaigns. I also looked at where visits started. A device promotion and visits starting on the plan and bills pages made up a much larger share of Q1 traffic. Visitors on these journeys were more likely to be logged in than visitors elsewhere on the site.
-
-Applying Q1 login rates to the Q2 mix of visits brings the rate down from 22.12% to 17.67%. That accounts for **4.45 of the 4.95 percentage point decline** in this breakdown. It doesn't tell us what those visitors would have done without the promotion.
-
-The [campaign analysis](analysis/campaigns.md) explains how I identified likely campaigns without a list from Marketing. The [customer journey analysis](analysis/findings.md) covers the remaining difference, return visits and what I'd change in the dashboard.
+The [original request](docs/brief.md) covered campaigns only. The [campaign analysis](analysis/campaigns.md) explains how I identified them. The [wider investigation](analysis/findings.md) covers browser activity, landing pages, return visits and why the breakdown isn't a measure of advertising impact.
 
 ## Data and reproduction
 

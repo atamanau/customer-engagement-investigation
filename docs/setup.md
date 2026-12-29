@@ -33,9 +33,11 @@ The [validator](../validate.py) uses DuckDB to reconstruct login rate from recor
 ## Run the investigation
 
 ```powershell
-& '.\.venv\Scripts\python.exe' '.\analysis\run.py' --chart '.\data\full\summary.png'
+& '.\.venv\Scripts\python.exe' '.\analysis\run.py' --charts-dir '.\data\full\charts'
 ```
 
-The [runner](../analysis/run.py) executes the [SQL notebook](../analysis/login_rate.sql) in order. It checks the quarterly results against the reference, reconciles the browser groups and landing pages, and checks that the changes in traffic mix and within-group rates sum to the observed change. The chart is optional. To use the demo instead, add `--data .\data\demo` and omit `--chart`.
+The [runner](../analysis/run.py) executes the [SQL notebook](../analysis/login_rate.sql) in order. It checks the quarterly results against the reference, reconciles the browser groups and landing pages, and checks that the changes in traffic mix and within-group rates sum to the observed change.
+
+`--charts-dir` writes `summary.png`, `login-rate-waterfall.png` and `return-visits.png` into the specified folder. Omit it for tables only, or use `--chart .\data\full\summary.png` for just the overview. To try the demo instead, add `--data .\data\demo` and use a separate output folder.
 
 For Databricks, import the SQL source as a notebook and select the schema containing `web_events`, `session_acquisition` and `campaigns`. Run the cells in order in the same session with UTC as the session time zone. The SQL uses temporary views. The local runner materialises the visit-level data once and supplies a DuckDB equivalent of Databricks' two-argument `datediff`.
