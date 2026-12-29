@@ -8,20 +8,28 @@ At Telora, a fictional European telecommunications provider, the share of websit
 | Logged-in sessions | 80,625 | 57,316 |
 | Login rate | 22.12% | 17.17% |
 
-The login rate fell by 4.95 percentage points. It includes visits where customers were already logged in, so the decline alone tells us little about how often sign-in attempts succeeded.
+**I wouldn't cut the self-service campaign budget based on this drop.** The campaigns most likely to belong to the programme brought in more logged-in visits in Q2. The largest individual decline, in Spanish paid search, amounted to about 0.02 percentage points of the site rate at Q2 traffic levels.
 
-## What needs investigating
+![Quarterly login rate peaks in Q1 2025. The largest falls in first logged-in visits are on the device offer, plan and bills pages.](analysis/summary.png)
 
-Telora encourages customers to manage their subscriptions online instead of calling support. Before recommending changes to the campaigns, I want to establish how much of the decline comes from changes in where visitors came from and how much comes from changes in their behaviour once on the site.
+## What changed?
 
-The [investigation brief](docs/brief.md) sets out the question from Marketing. The [campaign analysis](analysis/campaigns.md) checks individual campaigns and how much they contributed to the website login rate.
+Q2 was above every quarter of 2024. What needed explaining was why Q1 was so high.
+
+The [original request](docs/brief.md) focused on paid campaigns. I also looked at where visits started. A device promotion and visits starting on the plan and bills pages made up a much larger share of Q1 traffic. Visitors on these journeys were more likely to be logged in than visitors elsewhere on the site.
+
+Applying Q1 login rates to the Q2 mix of visits brings the rate down from 22.12% to 17.67%. That accounts for **4.45 of the 4.95 percentage point decline** in this breakdown. It doesn't tell us what those visitors would have done without the promotion.
+
+The [campaign analysis](analysis/campaigns.md) explains how I identified likely campaigns without a list from Marketing. The [customer journey analysis](analysis/findings.md) covers the remaining difference, return visits and what I'd change in the dashboard.
 
 ## Data and reproduction
 
 The [data specification](docs/data-specification.md) and [tracking dictionary](docs/tracking.csv) cover 30 months of website activity across six markets. The full dataset contains 3 million sessions. The smaller demo is for trying out queries and won't reproduce the figures above.
 
-To generate and check the data locally, follow the [setup instructions](docs/setup.md). No Databricks account is needed for this step. To investigate independently, leave the simulation code and notes until after you've written down your conclusions.
+The [setup instructions](docs/setup.md) cover data generation, validation and running the [SQL notebook](analysis/login_rate.sql) locally with DuckDB. The analysis uses synthetic events rather than information about how the simulation works.
 
 ## About this case study
 
 This case study is inspired by an investigation I conducted as part of my professional work. The business scenario, implementation, data and results were independently created for this project. No confidential employer or customer information is included.
+
+I used AI assistance to develop the simulation, run the analysis and draft the write-up.
