@@ -1,0 +1,64 @@
+page_path,page_category,access,event_name,event_category,event_action,event_label
+/,home,public,page_view,,,
+/,home,public,impression,promotion,impression,offer_banner
+/,home,public,impression,account,impression,self_service_banner
+/,home,public,interaction,navigation,click,my_account
+/,home,public,interaction,account,click,sign_in
+/mobile,mobile,public,page_view,,,
+/mobile,mobile,public,impression,plans,impression,plan_comparison
+/mobile,mobile,public,interaction,plans,compare,mobile
+/prepaid,prepaid,public,page_view,,,
+/prepaid,prepaid,public,interaction,plans,click,top_up
+/broadband,broadband,public,page_view,,,
+/broadband,broadband,public,interaction,availability,submit,coverage_check
+/devices,devices,public,page_view,,,
+/devices,devices,public,impression,devices,impression,featured_device
+/devices,devices,public,interaction,devices,click,view_offer
+/devices/offer,devices,public,page_view,,,
+/devices/offer,devices,public,impression,devices,impression,upgrade_prompt
+/devices/offer,devices,public,interaction,account,click,sign_in
+/devices/offer,devices,public,interaction,devices,click,check_upgrade
+/offers,offers,public,page_view,,,
+/offers,offers,public,impression,promotion,impression,offer_banner
+/offers,offers,public,interaction,promotion,click,offer_banner
+/roaming,roaming,public,page_view,,,
+/roaming,roaming,public,impression,roaming,impression,travel_pass_banner
+/roaming,roaming,public,interaction,roaming,click,view_packages
+/coverage,coverage,public,page_view,,,
+/stores,stores,public,page_view,,,
+/support,support,public,page_view,,,
+/support,support,public,interaction,support,search,
+/sign-in,account_entry,public,page_view,,,
+/sign-in,account_entry,public,interaction,account,click,sign_in
+/account,account_home,logged in,page_view,,,
+/account,account_home,logged in,impression,billing,impression,bill_summary
+/account,account_home,logged in,impression,promotion,impression,personal_offer
+/account,account_home,logged in,interaction,account,click,sign_out
+/account,account_home,logged in,interaction,navigation,click,billing
+/account/bills,billing,logged in,page_view,,,
+/account/bills,billing,logged in,interaction,billing,download,monthly_invoice
+/account/usage,usage,logged in,page_view,,,
+/account/usage,usage,logged in,impression,usage,impression,data_allowance_alert
+/account/usage,usage,logged in,interaction,usage,click,data_breakdown
+/account/plan,subscription,logged in,page_view,,,
+/account/plan,subscription,logged in,impression,subscription,impression,plan_change_notice
+/account/plan,subscription,logged in,interaction,subscription,click,manage_plan
+/account/plan,subscription,logged in,interaction,subscription,submit,change_plan
+/account/renewal,renewal,logged in,page_view,,,
+/account/renewal,renewal,logged in,impression,contract,impression,renewal_options
+/account/renewal,renewal,logged in,interaction,contract,click,renewal_options
+/account/upgrade,upgrade,logged in,page_view,,,
+/account/upgrade,upgrade,logged in,impression,devices,impression,upgrade_offer
+/account/upgrade,upgrade,logged in,interaction,devices,click,view_eligibility
+/account/add-ons,additional_services,logged in,page_view,,,
+/account/add-ons,additional_services,logged in,interaction,roaming,submit,add_package
+/account/profile,profile,logged in,page_view,,,
+/account/profile,profile,logged in,interaction,profile,submit,contact_details
+/account/payments,payments,logged in,page_view,,,
+/account/payments,payments,logged in,interaction,billing,submit,payment_method
+/account/offers,personal_offers,logged in,page_view,,,
+/account/offers,personal_offers,logged in,impression,promotion,impression,personal_offer
+/account/offers,personal_offers,logged in,interaction,promotion,click,personal_offer
+/account/rewards,rewards,logged in,page_view,,,
+/account/rewards,rewards,logged in,impression,rewards,impression,featured_reward
+/account/rewards,rewards,logged in,interaction,rewards,click,view_reward
