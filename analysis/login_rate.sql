@@ -156,7 +156,7 @@ WITH weekly AS (
 SELECT market, landing_page, week_start, browsers
 FROM weekly
 QUALIFY row_number() OVER (PARTITION BY market, landing_page ORDER BY browsers DESC, week_start) = 1
-ORDER BY landing_page, week_start;
+ORDER BY landing_page, week_start, market;
 
 -- COMMAND ----------
 -- A rate based on all visits can move even if the same kinds of visits perform equally well.
@@ -222,8 +222,8 @@ WITH grouped AS (
     FROM returns_by_day
 )
 SELECT gap, q, count(*) AS return_days,
-       round(100*avg(CASE WHEN arrival='logged in' THEN 1.0 ELSE 0 END),2) AS strict_pct,
+       round(100*avg(CASE WHEN arrival='logged in' THEN 1 ELSE 0 END),2) AS strict_pct,
        round(100*avg(arrival_with_evidence),2) AS expanded_pct,
-       round(100*avg(CASE WHEN arrival='unknown' AND arrival_with_evidence=0 THEN 1.0 ELSE 0 END),2)
+       round(100*avg(CASE WHEN arrival='unknown' AND arrival_with_evidence=0 THEN 1 ELSE 0 END),2)
            AS unresolved_pct
 FROM grouped GROUP BY gap, q ORDER BY gap, q;

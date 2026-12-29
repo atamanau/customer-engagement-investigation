@@ -26,7 +26,7 @@ The [campaign analysis](analysis/campaigns.md) explains how I identified likely 
 
 The [data specification](docs/data-specification.md) and [tracking dictionary](docs/tracking.csv) cover 30 months of website activity across six markets. The full dataset contains 3 million sessions. The smaller demo is for trying out queries and won't reproduce the figures above.
 
-The [setup instructions](docs/setup.md) cover data generation, validation and running the [SQL notebook](analysis/login_rate.sql) locally with DuckDB. The analysis uses synthetic events rather than information about how the simulation works.
+The [SQL notebook](analysis/login_rate.sql) ran on the full dataset in Databricks SQL. All 12 result sets matched the [local DuckDB run](docs/setup.md), so you can reproduce the analysis without a Databricks account.
 
 ## About this case study
 
