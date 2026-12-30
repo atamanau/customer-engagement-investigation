@@ -141,9 +141,46 @@ def plot_returns(results, output):
     fig.savefig(output, dpi=150)
 
 
+def markdown(frame):
+    def text(value):
+        if pd.isna(value):
+            return ""
+        if hasattr(value, "strftime"):
+            return value.strftime("%Y-%m-%d")
+        if isinstance(value, float):
+            return f"{value:.4f}".rstrip("0").rstrip(".")
+        return str(value)
+
+    numeric = [pd.api.types.is_numeric_dtype(frame[column]) for column in frame.columns]
+    lines = ["| " + " | ".join(frame.columns) + " |",
+             "| " + " | ".join("---:" if right else "---" for right in numeric) + " |"]
+    lines += ["| " + " | ".join(text(value) for value in row) + " |"
+              for row in frame.itertuples(index=False)]
+    return "\n".join(lines)
+
+
+def write_results(sections, path):
+    """Pair each query with the rows it returned, like an exported notebook."""
+    parts = [
+        "# Query results",
+        "Each cell of the [SQL notebook](login_rate.sql) with the rows it returned for the full dataset "
+        "(3 million sessions, default seed). The [local runner](run.py) writes this file with `--results`, "
+        "so it can be regenerated and compared. The same queries returned the same rows in Databricks SQL. "
+        "Quarters are shown by their first day.",
+    ]
+    for number, (cell, frame) in enumerate(sections, 1):
+        lines = cell.strip().splitlines()
+        title = lines[0].removeprefix("-- ") if lines[0].startswith("-- ") else "Query"
+        parts += [f"## {number}. {title}", "```sql\n" + "\n".join(lines) + "\n```"]
+        if not frame.empty:
+            parts.append(markdown(frame))
+    path.write_text("\n\n".join(parts) + "\n", encoding="utf-8", newline="\n")
+
+
 HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--data", type=Path, default=HERE.parent / "data" / "full")
+parser.add_argument("--results", type=Path, help="Write each query and its rows to a Markdown file")
 charts = parser.add_mutually_exclusive_group()
 charts.add_argument("--chart", type=Path, help="Write the investigation summary as a PNG")
 charts.add_argument("--charts-dir", type=Path, help="Render all three figures in this directory")
@@ -155,19 +192,24 @@ with duckdb.connect(config={"threads": 4, "memory_limit": "2GB"}) as db:
     for table in ("web_events", "session_acquisition", "campaigns"):
         db.read_parquet(str(args.data / f"{table}.parquet")).create_view(table)
     cells = (HERE / "login_rate.sql").read_text(encoding="utf-8").split("-- COMMAND ----------")
+    cells[0] = cells[0].split("\n", 1)[1]
     db.execute(cells[0])
     db.execute("CREATE TEMP TABLE local_visits AS SELECT * FROM visits")
     db.execute("CREATE OR REPLACE TEMP VIEW visits AS FROM local_visits")
     results = {}
+    sections = [(cells[0], pd.DataFrame())]
     for cell in cells[1:]:
         result = db.execute(cell)
         frame = result.fetchdf()
+        sections.append((cell, frame))
         if not frame.empty:
             print(frame.to_string(index=False), end="\n\n")
             for key in ("visits_per_logged_in_browser", "activity", "q1_browsers", "change_pp", "mix_pp", "expanded_pct"):
                 if key in frame:
                     results[key] = frame
     check_results(results, args.data)
+    if args.results:
+        write_results(sections, args.results)
     if args.chart:
         plot_summary(results, args.chart)
     if args.charts_dir:

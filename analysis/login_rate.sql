@@ -96,6 +96,7 @@ FROM visits WHERE q >= DATE '2024-10-01'
 GROUP BY user_id, q;
 
 -- COMMAND ----------
+-- Label each browser that logged in this quarter by whether it also logged in the quarter before.
 CREATE OR REPLACE TEMP VIEW current_browsers AS
 SELECT b.q, b.user_id, b.logins,
        CASE WHEN p.logins > 0 THEN 'Both quarters' ELSE 'This quarter but not the previous one' END AS activity
@@ -104,6 +105,7 @@ LEFT JOIN browser_quarters p ON p.user_id = b.user_id AND p.quarter_no = b.quart
 WHERE b.q >= DATE '2025-01-01' AND b.logins > 0;
 
 -- COMMAND ----------
+-- How many browsers and logged-in sessions fall into each group?
 SELECT q, activity, count(*) AS browsers, sum(logins) AS logged_in_sessions
 FROM current_browsers GROUP BY q, activity ORDER BY q, activity;
 
@@ -131,6 +133,7 @@ WHERE t.signed_in = 1 AND b.activity = 'This quarter but not the previous one'
 QUALIFY row_number() OVER (PARTITION BY t.q, t.user_id ORDER BY t.started, t.session_id) = 1;
 
 -- COMMAND ----------
+-- Where did browsers that hadn't logged in the previous quarter start their first logged-in visit?
 WITH counts AS (
     SELECT landing_page,
            count(CASE WHEN month(q)=1 THEN 1 END) AS q1_browsers,
@@ -141,12 +144,14 @@ WITH counts AS (
 SELECT *, q2_browsers - q1_browsers AS change FROM counts ORDER BY change, landing_page;
 
 -- COMMAND ----------
+-- Did plan and bill entries change in the same way in every market?
 SELECT market, q, count(*) AS browsers,
        count(CASE WHEN landing_page='/account/plan' THEN 1 END) AS plan_entries,
        count(CASE WHEN landing_page='/account/bills' THEN 1 END) AS bill_entries
 FROM entries GROUP BY market, q ORDER BY market, q;
 
 -- COMMAND ----------
+-- Find the busiest week for plan and bill entries in each market.
 WITH weekly AS (
     SELECT market, landing_page, CAST(date_trunc('week', session_date) AS DATE) AS week_start,
            count(*) AS browsers
@@ -190,6 +195,44 @@ SELECT journey, q1_n, q2_n, round(100*r1,2) AS q1_pct, round(100*r2,2) AS q2_pct
 FROM pairs ORDER BY journey;
 
 -- COMMAND ----------
+-- The four groups were chosen after the campaign and landing page changes had been found.
+-- Repeat the split with other groupings to see how much of the answer depends on that choice.
+WITH labelled AS (
+    SELECT q, signed_in, 'Market' AS split_by, market AS segment FROM traffic
+    UNION ALL
+    SELECT q, signed_in, 'Medium', medium FROM traffic
+    UNION ALL
+    SELECT q, signed_in, 'Campaign group', channel FROM traffic
+    UNION ALL
+    SELECT q, signed_in, 'Landing page', landing_page FROM traffic
+    UNION ALL
+    SELECT q, signed_in, 'Four groups used above', CASE
+        WHEN channel='Orion X' THEN 'Orion X'
+        WHEN landing_page='/account/plan' THEN 'Plan'
+        WHEN landing_page='/account/bills' THEN 'Bills'
+        ELSE 'Remaining visits' END FROM traffic
+    UNION ALL
+    SELECT q, signed_in, 'Landing page and campaign group', concat(landing_page, ' | ', channel) FROM traffic
+    UNION ALL
+    SELECT q, signed_in, 'Landing page, campaign group and market',
+           concat(landing_page, ' | ', channel, ' | ', market) FROM traffic
+), rates AS (
+    SELECT split_by, segment, q, avg(signed_in) AS rate,
+           1e0*count(*)/sum(count(*)) OVER (PARTITION BY split_by, q) AS share
+    FROM labelled GROUP BY split_by, segment, q
+), pairs AS (
+    SELECT coalesce(a.split_by,b.split_by) AS split_by, a.rate AS r1, b.rate AS r2,
+           coalesce(a.share,0) AS w1, coalesce(b.share,0) AS w2
+    FROM (SELECT * FROM rates WHERE q=DATE '2025-01-01') a
+    FULL JOIN (SELECT * FROM rates WHERE q=DATE '2025-04-01') b
+      ON a.split_by=b.split_by AND a.segment=b.segment
+)
+SELECT split_by, count(*) AS segments,
+       round(sum(100*(w2-w1)*coalesce(r1,r2)),2) AS from_mix_pp,
+       round(sum(100*w2*coalesce(r2-r1,0)),2) AS from_rates_pp
+FROM pairs GROUP BY split_by ORDER BY from_mix_pp DESC, split_by;
+
+-- COMMAND ----------
 -- Did a change in measurement or visitor behaviour affect the comparison?
 SELECT q, round(100*avg(CASE WHEN page_views=1 THEN 1.0 ELSE 0 END),2) AS single_page_pct,
        round(100*avg(CASE WHEN page_views>1 THEN signed_in END),2) AS multi_page_login_pct,
@@ -215,6 +258,7 @@ SELECT q, arrival, arrival_with_evidence, datediff(session_date, last_day) AS ga
 FROM previous WHERE q >= DATE '2025-01-01' AND last_day IS NOT NULL;
 
 -- COMMAND ----------
+-- How often were returning browsers already logged in, by days since their last logged-in day?
 WITH grouped AS (
     SELECT *, CASE WHEN gap_days <= 7 THEN '01-07' WHEN gap_days <= 14 THEN '08-14'
                    WHEN gap_days <= 28 THEN '15-28' WHEN gap_days <= 42 THEN '29-42'
