@@ -46,6 +46,26 @@ For each group I multiplied its share of Q2 traffic by its Q1 login rate. The su
 
 The remaining 0.50 percentage point drop comes from changes in rates within these groups. The largest group contributed a decrease of 0.59 points, partly offset by higher rates for bills and plans. The split depends on the groups and the choice of Q1 as the reference. The remaining visits include several different journeys, so the 0.50 points can't be attributed to sign-in friction.
 
+### Does the answer depend on how I grouped the visits?
+
+It does. I chose the four groups after the browser analysis had pointed to Orion X and to the plan and bills pages. A split built that way tends to favour the explanation that suggested it. So I repeated the calculation with groupings I hadn't designed.
+
+| Visits grouped by | Groups | Change in traffic mix | Change in rates within groups |
+| --- | ---: | ---: | ---: |
+| Market | 6 | -0.06 | -4.89 |
+| Medium | 8 | -0.76 | -4.19 |
+| Campaign group | 7 | -2.65 | -2.30 |
+| Landing page | 23 | -3.56 | -1.39 |
+| Landing page and campaign group | 43 | -4.34 | -0.60 |
+| Landing page, campaign group and market | 246 | -4.33 | -0.62 |
+| The four groups used above | 4 | -4.45 | -0.50 |
+
+Each row adds up to the 4.95-point drop, allowing for rounding. Grouping by market puts almost all of it under rates. That doesn't mean customers in every market became less likely to log in. The visits that disappeared were spread across the markets, so this grouping can't see them. Whatever a grouping can't separate ends up in the last column.
+
+Once the campaign and the landing page are both separated, the change in mix accounts for 4.3 to 4.5 points. That holds whether I pick the groups by hand or cross every landing page with every campaign group. My four groups sit at the top of that range, so I'd quote "about 4.3 to 4.5 of the 4.95 points" in a review, not 4.45.
+
+No row measures a cause. The split shows that Q2 had fewer of the kinds of visit that usually include a login. It doesn't show that the same visitors would have logged in at the same rate in Q2, or that the promotion caused them to log in.
+
 ## Were returning visitors already logged in?
 
 I checked the first visit on each return day, grouped by the time since the browser's last logged-in day. The strict measure requires an explicit logged-in status on arrival. The chart also counts an impression or interaction on the same account page immediately after a page view with unknown status.
@@ -69,8 +89,18 @@ The pattern isn't consistent across intervals. Visitors returning within a week 
 
 Across all visits, unknown arrival status barely changed (19.02% to 19.00%). Single-page visits increased from 31.88% to 33.68%, but even among visits with several page views the login rate fell from 30.44% to 24.27%. The extra single-page visits alone don't explain the drop.
 
-## What I'd change
+## Is login rate the right measure of self-service?
 
-Keep the overall login rate on the dashboard, but show the volume and login rate for the self-service campaigns alongside it. Add dates of confirmed promotions and account notices. That would make it easier to see whether an unusually high comparison period is driving the change.
+Someone who arrives already logged in, checks an upgrade offer and leaves counts towards the programme's headline KPI. Someone who downloads an invoice in the app doesn't. Both are good reasons to keep the website rate out of a decision about how much to spend on self-service campaigns.
 
-For the programme itself, I'd report how often customers complete a task, such as downloading an invoice, after arriving from a campaign. A session can count as logged in without anyone using self-service. To assess whether the programme reduced support enquiries we'd need support data and a credible comparison group.
+I'd keep the rate on the website dashboard. It did its job here: it drew attention to an unusual quarter. For a programme review I'd separate three questions.
+
+| Decision | Measure I'd use | What the team would need |
+| --- | --- | --- |
+| Which campaign needs attention? | Logged-in visits from each campaign, alongside the share of that campaign's visits that were logged in | Marketing confirms the campaign IDs. Show unattributed paid visits separately. Add spend before comparing costs. |
+| Did customers complete the advertised task? | For an invoice campaign, visits with a recorded invoice download divided by all visits from that campaign | Product and Analytics agree on the intended task and check whether the download event confirms delivery or just records a click. Opening the bills page isn't enough. |
+| Did online service reduce support demand? | Billing enquiries per 1,000 eligible accounts over the same follow-up period in a promoted group and a comparable group without the promotion | Support contact reasons, eligible account counts and a credible comparison. Include app activity when interpreting the result. |
+
+For example, if logged-in visits rose but invoice downloads per campaign visit fell, I'd check where the ad sends customers and whether the download still works. If downloads rose too, I'd still need the support comparison before translating them into calls avoided.
+
+The second and third rows are proposed measures. The current extract can't establish that a customer resolved an issue or avoided a call.
