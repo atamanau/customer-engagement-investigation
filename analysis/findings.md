@@ -66,41 +66,8 @@ Once the campaign and the landing page are both separated, the change in mix acc
 
 No row measures a cause. The split shows that Q2 had fewer of the kinds of visit that usually include a login. It doesn't show that the same visitors would have logged in at the same rate in Q2, or that the promotion caused them to log in.
 
-## Were returning visitors already logged in?
+## What else I checked
 
-I checked the first visit on each return day, grouped by the time since the browser's last logged-in day. The strict measure requires an explicit logged-in status on arrival. The chart also counts an impression or interaction on the same account page immediately after a page view with unknown status.
+Two other explanations didn't hold up. Returning visitors weren't consistently more or less likely to be logged in on arrival, so I found no clear sign that sessions expired sooner. Single-page visits increased, but the login rate also fell among visits with several page views, from 30.44% to 24.27%. The [other checks](other-checks.md) have the details.
 
-![In Q2, more visitors were already logged in after a gap of up to a week, but fewer were logged in after a gap of 15 to 28 days.](return-visits.png)
-
-<details>
-<summary>Compare the two ways of measuring login status on arrival</summary>
-
-| Days since last logged-in day | Q1 strict | Q2 strict | Q1 with additional evidence | Q2 with additional evidence |
-| --- | ---: | ---: | ---: | ---: |
-| 1-7 | 72.65% | 74.69% | 75.35% | 76.84% |
-| 8-14 | 64.81% | 63.48% | 66.98% | 65.34% |
-| 15-28 | 37.65% | 34.90% | 38.86% | 35.93% |
-| 29-42 | 6.74% | 5.90% | 6.89% | 6.09% |
-| 43 or more | 0.03% | 0.02% | 0.04% | 0.02% |
-
-</details>
-
-The pattern isn't consistent across intervals. Visitors returning within a week were more often logged in on arrival in Q2. For those returning after 15 to 28 days, the opposite was true. Even with the additional evidence, arrival status was unresolved on 18.37% of Q2 return days in that interval. I'd check the authentication settings before drawing conclusions about session expiry.
-
-Across all visits, unknown arrival status barely changed (19.02% to 19.00%). Single-page visits increased from 31.88% to 33.68%, but even among visits with several page views the login rate fell from 30.44% to 24.27%. The extra single-page visits alone don't explain the drop.
-
-## Is login rate the right measure of self-service?
-
-Someone who arrives already logged in, checks an upgrade offer and leaves counts towards the programme's headline KPI. Someone who downloads an invoice in the app doesn't. Both are good reasons to keep the website rate out of a decision about how much to spend on self-service campaigns.
-
-I'd keep the rate on the website dashboard. It did its job here: it drew attention to an unusual quarter. For a programme review I'd separate three questions.
-
-| Decision | Measure I'd use | What the team would need |
-| --- | --- | --- |
-| Which campaign needs attention? | Logged-in visits from each campaign, alongside the share of that campaign's visits that were logged in | Marketing confirms the campaign IDs. Show unattributed paid visits separately. Add spend before comparing costs. |
-| Did customers complete the advertised task? | For an invoice campaign, visits with a recorded invoice download divided by all visits from that campaign | Product and Analytics agree on the intended task and check whether the download event confirms delivery or just records a click. Opening the bills page isn't enough. |
-| Did online service reduce support demand? | Billing enquiries per 1,000 eligible accounts over the same follow-up period in a promoted group and a comparable group without the promotion | Support contact reasons, eligible account counts and a credible comparison. Include app activity when interpreting the result. |
-
-For example, if logged-in visits rose but invoice downloads per campaign visit fell, I'd check where the ad sends customers and whether the download still works. If downloads rose too, I'd still need the support comparison before translating them into calls avoided.
-
-The second and third rows are proposed measures. The current extract can't establish that a customer resolved an issue or avoided a call.
+The website rate did its job here: it drew attention to an unusual quarter. It doesn't show whether the self-service programme works. The [proposed programme measures](programme-measures.md) separate campaign traffic, completed tasks and support demand.
