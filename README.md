@@ -1,4 +1,4 @@
-# Investigating a Decline in Website Login Rate
+# Investigating a decline in website login rate
 
 Telora's website login rate fell from **22.12% in Q1 2025 to 17.17% in Q2**. Marketing wanted to know which paid campaigns promoting the online account had underperformed.
 
@@ -26,9 +26,9 @@ Q2 was above every quarter of 2024. What needed explaining was why Q1 was so hig
 
 The likely self-service campaigns brought in more logged-in visits in Q2, even when I excluded campaigns whose names were ambiguous. If Marketing had used the website rate alone, it would have missed that increase.
 
-I'd keep the website rate as a way to spot changes in traffic. For the programme review, I'd separate [campaign traffic, completed tasks and support demand](analysis/findings.md#is-login-rate-the-right-measure-of-self-service). We can count a recorded invoice download. We can't tell from the website events whether it saved a call.
+I'd keep the website rate as a way to spot changes in traffic. For the programme review, I'd separate [campaign traffic, completed tasks and support demand](analysis/programme-measures.md). We can count a recorded invoice download. We can't tell from the website events whether it saved a call.
 
-The [original request](docs/brief.md) covered campaigns only. The [campaign analysis](analysis/campaigns.md) explains how I identified them. The [wider investigation](analysis/findings.md) covers browser activity, landing pages, return visits and why the breakdown isn't a measure of advertising impact.
+The [original request](docs/brief.md) covered campaigns only. The [campaign analysis](analysis/campaigns.md) explains how I identified them. The [wider investigation](analysis/findings.md) covers browser activity, landing pages and why the breakdown isn't a measure of advertising impact. The [other checks](analysis/other-checks.md) cover return visits and measurement.
 
 ## Data and reproduction
 
