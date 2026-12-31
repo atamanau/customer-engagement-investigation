@@ -38,6 +38,8 @@ The [query results](analysis/results.md) show each cell of the [SQL notebook](an
 
 The notebook ran on the full dataset in Databricks SQL. All 13 result sets matched the [local DuckDB run](docs/setup.md), so you can reproduce the analysis without a Databricks account.
 
+The analysis is in the [SQL notebook](analysis/login_rate.sql). The Python stands in for what a company would already have: it generates the fictional website data, runs the notebook locally in DuckDB instead of Databricks, checks the results and draws the charts. The largest part is the simulation of 30 months of web events.
+
 ## About this case study
 
 At work I was asked which paid campaigns were behind a fall in a login rate. I widened the question to the other things that can move the rate: who was visiting, where they arrived, how often they came back and whether they were still logged in when they did. That investigation is the starting point for this case study.
